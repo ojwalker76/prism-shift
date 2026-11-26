@@ -16,13 +16,13 @@ function roundRectPath(ctx, x, y, w, h, r) {
 }
 
 const CRITTER_SPECIES = {
-  [COLOR.CYAN]:    { kind: 'axolotl', name: 'Meredith',  body: '#3CE8FF', ear: '#FF7EC3', belly: '#CFFBFF' },
-  [COLOR.MAGENTA]: { kind: 'fox',     name: 'Tabitha',   body: '#FF5AA5', ear: '#FFE4F0', belly: '#FFD1E6' },
-  [COLOR.YELLOW]:  { kind: 'duck',    name: 'Alexandra', body: '#FFE047', ear: '#FF9E3D', belly: '#FFF6B8' },
-  [COLOR.VIOLET]:  { kind: 'cat',     name: 'Linda',     body: '#B978FF', ear: '#FFD6FF', belly: '#EBD6FF' },
-  [COLOR.EMERALD]: { kind: 'frog',    name: 'Kenneth',   body: '#36F5A3', ear: '#8AFF65', belly: '#D4FFEC' },
-  [COLOR.AMBER]:   { kind: 'bear',    name: 'Melissa',   body: '#FF9F43', ear: '#FFD49E', belly: '#FFE8C7' },
-  [COLOR.WHITE]:   { kind: 'bunny',   name: 'Logan',     body: '#F8FAFF', ear: '#FF9CE3', belly: '#FFFFFF' }
+  [COLOR.CYAN]:    { kind: 'axolotl',   name: 'Meredith',  body: '#3CE8FF', ear: '#FF7EC3', belly: '#CFFBFF' },
+  [COLOR.MAGENTA]: { kind: 'fox',       name: 'Tabitha',   body: '#FF5AA5', ear: '#FFE4F0', belly: '#FFD1E6' },
+  [COLOR.YELLOW]:  { kind: 'corgi',     name: 'Alexandra', body: '#FFE047', ear: '#FF9E3D', belly: '#FFF6B8' },
+  [COLOR.VIOLET]:  { kind: 'cat',       name: 'Linda',     body: '#B978FF', ear: '#FFD6FF', belly: '#EBD6FF' },
+  [COLOR.EMERALD]: { kind: 'frog',      name: 'Logan',     body: '#36F5A3', ear: '#8AFF65', belly: '#D4FFEC' },
+  [COLOR.AMBER]:   { kind: 'alligator', name: 'Melissa',   body: '#FF9F43', ear: '#FFD49E', belly: '#FFE8C7' },
+  [COLOR.WHITE]:   { kind: 'bunny',     name: 'Levi',      body: '#F8FAFF', ear: '#FF9CE3', belly: '#FFFFFF' }
 };
 
 export function getCritterName(colorMask) {
@@ -664,7 +664,7 @@ export class PrismRenderer {
           ctx.fill();
           ctx.restore();
         } else if (tile.type === TILE_TYPE.TURTLE) {
-          // Levi the Shy Turtle Mirror!
+          // Kenneth the Shy Turtle Mirror!
           ctx.save();
           ctx.rotate(curAngle);
           const mLen = half * 0.66;
@@ -678,7 +678,7 @@ export class PrismRenderer {
           ctx.fill();
           ctx.stroke();
 
-          // Mirror crystal stripe across Levi's shell
+          // Mirror crystal stripe across Kenneth's shell
           ctx.lineCap = 'round';
           ctx.strokeStyle = '#0D1022';
           ctx.lineWidth = 6;
@@ -791,13 +791,23 @@ export class PrismRenderer {
         ctx.fill();
         ctx.stroke();
       }
-    } else if (sp.kind === 'bear') {
+    } else if (sp.kind === 'alligator') {
+      // Cute gator eye-ridge bumps & top crest
+      ctx.fillStyle = sp.body;
       for (const s of [-1, 1]) {
         ctx.beginPath();
-        ctx.arc(s * rad * 0.68, -rad * 0.68, rad * 0.34, 0, Math.PI * 2);
+        ctx.arc(s * rad * 0.45, -rad * 0.72, rad * 0.3, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
       }
+      ctx.fillStyle = sp.ear;
+      ctx.beginPath();
+      ctx.moveTo(-rad * 0.16, -rad * 0.9);
+      ctx.lineTo(0, -rad * 1.18);
+      ctx.lineTo(rad * 0.16, -rad * 0.9);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
     } else if (sp.kind === 'axolotl') {
       for (const s of [-1, 1]) {
         ctx.beginPath();
@@ -823,13 +833,19 @@ export class PrismRenderer {
       ctx.ellipse(rad * 0.12, -rad * 1.05, rad * 0.26, rad * 0.14, -0.4, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
-    } else if (sp.kind === 'duck') {
-      // Top feather tuft
-      ctx.fillStyle = sp.body;
-      ctx.beginPath();
-      ctx.ellipse(0, -rad * 0.98, rad * 0.2, rad * 0.32, 0.2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
+    } else if (sp.kind === 'corgi') {
+      // Big perky corgi ears with warm tan outer & cream inner ear
+      for (const s of [-1, 1]) {
+        ctx.fillStyle = sp.ear;
+        ctx.beginPath();
+        ctx.ellipse(s * rad * 0.56, -rad * 0.76, rad * 0.28, rad * 0.48, s * 0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = sp.belly;
+        ctx.beginPath();
+        ctx.ellipse(s * rad * 0.56, -rad * 0.72, rad * 0.13, rad * 0.28, s * 0.35, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     // 2. Round chubby head
@@ -916,12 +932,29 @@ export class PrismRenderer {
         ctx.arc(ex - 1, -rad * 0.14, rad * 0.07, 0, Math.PI * 2);
         ctx.fill();
       }
-      // Cute 'w' smile or duck beak
-      if (sp.kind === 'duck') {
-        ctx.fillStyle = '#FF9F38';
+      // Cute smile, corgi muzzle, or gator teeth
+      if (sp.kind === 'corgi') {
+        ctx.fillStyle = sp.belly;
         ctx.beginPath();
-        ctx.ellipse(0, rad * 0.24, rad * 0.26, rad * 0.14, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, rad * 0.22, rad * 0.34, rad * 0.22, 0, 0, Math.PI * 2);
         ctx.fill();
+        ctx.fillStyle = '#0D1022';
+        ctx.beginPath();
+        ctx.ellipse(0, rad * 0.13, rad * 0.14, rad * 0.1, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (sp.kind === 'alligator') {
+        ctx.beginPath();
+        ctx.arc(0, rad * 0.16, rad * 0.32, 0.12 * Math.PI, 0.88 * Math.PI);
+        ctx.stroke();
+        ctx.fillStyle = '#FFFFFF';
+        for (const s of [-1, 1]) {
+          ctx.beginPath();
+          ctx.moveTo(s * rad * 0.16 - 1.5, rad * 0.28);
+          ctx.lineTo(s * rad * 0.16, rad * 0.42);
+          ctx.lineTo(s * rad * 0.16 + 1.5, rad * 0.28);
+          ctx.closePath();
+          ctx.fill();
+        }
       } else {
         ctx.beginPath();
         ctx.arc(0, rad * 0.18, rad * 0.18, 0.1 * Math.PI, 0.9 * Math.PI);
@@ -1075,7 +1108,7 @@ export class PrismRenderer {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
-    // Show Brendan Muncher & Levi Turtle formulas
+    // Show Brendan Muncher & Kenneth Turtle formulas
     for (let r = 0; r < GRID_SIZE; r++) {
       for (let c = 0; c < GRID_SIZE; c++) {
         const t = board.grid[r][c];
@@ -1097,7 +1130,7 @@ export class PrismRenderer {
           ctx.fillText(text, cx, cy + 0.5);
         } else if (t.type === TILE_TYPE.TURTLE) {
           const info = COLOR_INFO[t.triggerColor] || COLOR_INFO[COLOR.CYAN];
-          const text = `LEVI:${info.short}`;
+          const text = `KENNETH:${info.short}`;
           const w = text.length * 6.8 + 10;
           roundRectPath(ctx, cx - w / 2, cy - 10, w, 20, 7);
           ctx.fillStyle = 'rgba(13,16,34,0.95)';

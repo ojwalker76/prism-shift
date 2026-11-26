@@ -1080,7 +1080,7 @@ const RAW_CAMPAIGN = [
     ]
   },
 
-  // === BONUS CRITTER SANCTUARY EXPANSION (31-36: BRENDAN MUNCHER & LEVI TURTLE) ===
+  // === BONUS CRITTER SANCTUARY EXPANSION (31-36: BRENDAN MUNCHER & KENNETH TURTLE) ===
   // 31: Meet Brendan: Opposite C & M enter Brendan (2,2) -> sneezes VIOLET South -> (4,2)\ -> E4(VIOLET)
   {
     id: 31, name: 'Meet Brendan', tier: 4, par: 2,
@@ -1115,10 +1115,10 @@ const RAW_CAMPAIGN = [
       { r: 4, c: 3, type: TILE_TYPE.SPLITTER, rot: 0 } // needs \ (1): S->S & E
     ]
   },
-  // 33: Meet Levi: W1(C) -> (1,2)\ -> S hits Levi at (3,2) -> Levi scurries East to (3,3) -> C hits S2, N3(M) hits Levi (3,3)\ -> E3(M)!
+  // 33: Meet Kenneth: W1(C) -> (1,2)\ -> S hits Kenneth at (3,2) -> Kenneth scurries East to (3,3) -> C hits S2, N3(M) hits Kenneth (3,3)\ -> E3(M)!
   {
-    id: 33, name: 'Meet Levi', tier: 4, par: 2,
-    hintText: 'Shine Cyan onto Levi the Turtle so he scurries right into Magenta’s path!',
+    id: 33, name: 'Meet Kenneth', tier: 4, par: 2,
+    hintText: 'Shine Cyan onto Kenneth the Turtle so he scurries right into Magenta’s path!',
     emitters: [
       { side: 'W', index: 1, color: COLOR.CYAN },
       { side: 'N', index: 3, color: COLOR.MAGENTA }
@@ -1132,11 +1132,11 @@ const RAW_CAMPAIGN = [
       { r: 3, c: 2, type: TILE_TYPE.TURTLE, rot: 0, triggerColor: COLOR.CYAN, scurryDir: DIR.E } // scurries to (3,3), tap to \ (1)
     ]
   },
-  // 34: Turtle Relay: W2(Y) -> (2,1) DIODE(needs E=1) -> hits Levi at (2,2) (triggerColor Y, scurryDir S -> (3,2)) -> Y passes to (2,4) Brendan!
-  // Meanwhile N2(C) -> (3,2) Levi(\) -> E -> (3,4) MIRROR(/) -> N -> (2,4) Brendan(E=1) -> E2(EMERALD)!
+  // 34: Turtle Relay: W2(Y) -> (2,1) DIODE(needs E=1) -> hits Kenneth at (2,2) (triggerColor Y, scurryDir S -> (3,2)) -> Y passes to (2,4) Brendan!
+  // Meanwhile N2(C) -> (3,2) Kenneth(\) -> E -> (3,4) MIRROR(/) -> N -> (2,4) Brendan(E=1) -> E2(EMERALD)!
   {
     id: 34, name: 'Turtle Relay', tier: 4, par: 3,
-    hintText: 'Open the Diode Gate so Yellow nudges Levi onto row 3, then align Brendan East.',
+    hintText: 'Open the Diode Gate so Yellow nudges Kenneth onto row 3, then align Brendan East.',
     emitters: [
       { side: 'W', index: 2, color: COLOR.YELLOW },
       { side: 'N', index: 2, color: COLOR.CYAN }
@@ -1179,13 +1179,13 @@ const RAW_CAMPAIGN = [
     ]
   },
   // 36: Critter Harmony: Grand Critter Finale!
-  // W1(C) -> (1,1) DIODE(needs E=1) -> hits Levi at (1,2) (trigger C, scurry N -> (0,2)) -> C hits (1,4) Brendan!
-  // S2(M) -> (0,2) Levi(/) -> E -> (0,4) MIRROR(\) -> S -> (1,4) Brendan!
+  // W1(C) -> (1,1) DIODE(needs E=1) -> hits Kenneth at (1,2) (trigger C, scurry N -> (0,2)) -> C hits (1,4) Brendan!
+  // S2(M) -> (0,2) Kenneth(/) -> E -> (0,4) MIRROR(\) -> S -> (1,4) Brendan!
   // E1(Y) -> (1,4) Brendan(needs S=2)!
   // (1,4) Brendan sneezes WHITE South -> (4,4) SPLITTER(/) on H-rail [[4,3],[4,4]] (starts at 4,3) -> S4(WHITE) & W4(WHITE)!
   {
     id: 36, name: 'Critter Harmony', tier: 4, par: 5,
-    hintText: 'Nudge Levi North to bounce Magenta into Brendan, then slide the rail Splitter to share Pure White.',
+    hintText: 'Nudge Kenneth North to bounce Magenta into Brendan, then slide the rail Splitter to share Pure White.',
     emitters: [
       { side: 'W', index: 1, color: COLOR.CYAN },
       { side: 'S', index: 2, color: COLOR.MAGENTA },

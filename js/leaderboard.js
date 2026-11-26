@@ -10,10 +10,12 @@ const AVATAR_KEY = 'prism_player_avatar';
 export const AVATAR_BADGES = {
   axolotl: '🦎',
   fox: '🦊',
-  duck: '🐥',
+  corgi: '🐶',
+  duck: '🐶',
   cat: '🐱',
   frog: '🐸',
-  bear: '🐻',
+  alligator: '🐊',
+  bear: '🐊',
   bunny: '🐰',
   dragon: '🐲',
   turtle: '🐢'
@@ -23,7 +25,15 @@ export class LeaderboardClient {
   constructor() {
     this.playerId = this._ensurePlayerId();
     this.handle = localStorage.getItem(HANDLE_KEY) || this._defaultHandle();
-    this.avatar = localStorage.getItem(AVATAR_KEY) || 'axolotl';
+    const savedAvatar = localStorage.getItem(AVATAR_KEY);
+    this.avatar = savedAvatar === 'duck'
+      ? 'corgi'
+      : savedAvatar === 'bear'
+        ? 'alligator'
+        : savedAvatar || 'axolotl';
+    if (savedAvatar === 'duck' || savedAvatar === 'bear') {
+      localStorage.setItem(AVATAR_KEY, this.avatar);
+    }
     this.queue = this._loadQueue();
 
     window.addEventListener('online', () => {

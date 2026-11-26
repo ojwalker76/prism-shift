@@ -4,7 +4,7 @@
  * are cache-first with a background refresh. API calls always pass through.
  */
 
-const CACHE_NAME = 'prism-shift-v10';
+const CACHE_NAME = 'prism-shift-v11';
 const ASSETS = [
   './',
   './index.html',

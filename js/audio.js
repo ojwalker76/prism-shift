@@ -296,19 +296,21 @@ export class AudioEngine {
     if (!this.ctx) return;
     const now = this.ctx.currentTime;
     const voiceMap = {
-      axolotl: [620, 880],
-      fox:     [740, 960],
-      duck:    [520, 440],
-      cat:     [680, 920],
-      frog:    [280, 420],
-      bear:    [240, 310],
-      bunny:   [820, 1120],
-      dragon:  [410, 660],
-      turtle:  [340, 480]
+      axolotl:   [620, 880],
+      fox:       [740, 960],
+      corgi:     [660, 940],
+      duck:      [520, 440],
+      cat:       [680, 920],
+      frog:      [280, 420],
+      alligator: [230, 340],
+      bear:      [240, 310],
+      bunny:     [820, 1120],
+      dragon:    [410, 660],
+      turtle:    [340, 480]
     };
     const [f1, f2] = voiceMap[species] || [600, 840];
     const osc = this.ctx.createOscillator();
-    osc.type = species === 'frog' || species === 'bear' ? 'triangle' : 'sine';
+    osc.type = species === 'frog' || species === 'alligator' || species === 'bear' ? 'triangle' : 'sine';
     osc.frequency.setValueAtTime(f1, now);
     osc.frequency.exponentialRampToValueAtTime(f2, now + 0.09);
     const g = this.ctx.createGain();

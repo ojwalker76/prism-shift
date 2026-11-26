@@ -96,6 +96,6 @@ npm test          # same as: node tests/verify_all.mjs
 ## Interface notes
 - Layout is a flex shell (`header` → flexible playfield → dock) rather than fixed percentage bands, so the board keeps its square aspect on short screens.
 - Modals become bottom sheets on phones, with `role="dialog"`, `inert` background and Escape/backdrop dismissal.
-- Each mechanic (splitters, rails, portals, diodes, Brendan, Levi…) shows a one-time intro card the first time it appears in the Campaign; the same list is always available in Modes → Field guide. Seen mechanics live in `prism_mechanics_seen_v1`.
+- Each mechanic (splitters, rails, portals, diodes, Brendan, Kenneth…) shows a one-time intro card the first time it appears in the Campaign; the same list is always available in Modes → Field guide. Seen mechanics live in `prism_mechanics_seen_v1`.
 - The board and shell honour `prefers-reduced-motion` (shake and confetti are skipped; CSS animations collapse).
 - Icons in `icons/` are generated from `icon.svg` / `maskable.svg`; regenerate the PNGs if the mark changes.

@@ -99,8 +99,8 @@ export const MECHANICS = [
     level: 33,
     tone: 'emerald',
     glyph: '🐢',
-    name: 'Levi the Shy Turtle',
-    rule: 'Levi reflects like a mirror, then scuttles one cell when his trigger colour hits him.'
+    name: 'Kenneth the Shy Turtle',
+    rule: 'Kenneth reflects like a mirror, then scuttles one cell when his trigger colour hits him.'
   }
 ];
 

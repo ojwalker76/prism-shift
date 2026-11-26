@@ -129,7 +129,7 @@ export function canRotateTile(tile) {
 }
 
 /**
- * Step reactive critter tiles (e.g. Levi the Shy Turtle) once after a player turn.
+ * Step reactive critter tiles (e.g. Kenneth the Shy Turtle) once after a player turn.
  * If hit by her `triggerColor` (or any beam when triggerColor=0), she scurries 1 cell in `scurryDir` if clear.
  * Returns array of { fromR, fromC, toR, toC, tile } movements.
  */

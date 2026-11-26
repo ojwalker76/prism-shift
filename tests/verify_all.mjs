@@ -53,7 +53,7 @@ async function runTests() {
   console.log(`   PASS: Feedback loop terminated cleanly in ${loopSim.steps} propagation steps.\n`);
 
   // 2. All 36 Campaign Levels (including Critter Expansion Lv 31-36)
-  console.log('2. Verifying all 36 Campaign Levels (including Brendan & Levi)...');
+  console.log('2. Verifying all 36 Campaign Levels (including Brendan & Kenneth)...');
   assert.equal(CAMPAIGN_LEVELS.length, 36, 'Expected 36 campaign levels');
   for (const lv of CAMPAIGN_LEVELS) {
     const startSim = simulateBoard(lv);

@@ -35,15 +35,15 @@ const SANCTUARY_SAVE_KEY = 'prism_sanctuary_v1';
 const TUTORIAL_KEY = 'prism_tutorial_done_v1';
 
 const SANCTUARY_ROSTER = [
-  { id: 'axolotl', name: 'Meredith',  role: 'Cyan Beam',     emoji: '🦎', colorMask: COLOR.CYAN,    starter: true },
-  { id: 'fox',     name: 'Tabitha',   role: 'Magenta Beam',  emoji: '🦊', colorMask: COLOR.MAGENTA, starter: true },
-  { id: 'duck',    name: 'Alexandra', role: 'Yellow Beam',   emoji: '🐥', colorMask: COLOR.YELLOW,  starter: true },
-  { id: 'cat',     name: 'Linda',     role: 'Violet Mix',    emoji: '🐱', colorMask: COLOR.VIOLET },
-  { id: 'frog',    name: 'Kenneth',   role: 'Emerald Mix',   emoji: '🐸', colorMask: COLOR.EMERALD },
-  { id: 'bear',    name: 'Melissa',   role: 'Amber Mix',     emoji: '🐻', colorMask: COLOR.AMBER },
-  { id: 'bunny',   name: 'Logan',     role: 'Pure White',    emoji: '🐰', colorMask: COLOR.WHITE },
-  { id: 'dragon',  name: 'Brendan',   role: 'Color Muncher', emoji: '🐲', tileType: TILE_TYPE.MUNCHER },
-  { id: 'turtle',  name: 'Levi',      role: 'Shy Mirror',    emoji: '🐢', tileType: TILE_TYPE.TURTLE }
+  { id: 'axolotl',   name: 'Meredith',  role: 'Cyan Beam',     emoji: '🦎', colorMask: COLOR.CYAN,    starter: true },
+  { id: 'fox',       name: 'Tabitha',   role: 'Magenta Beam',  emoji: '🦊', colorMask: COLOR.MAGENTA, starter: true },
+  { id: 'corgi',     name: 'Alexandra', role: 'Yellow Beam',   emoji: '🐶', colorMask: COLOR.YELLOW,  starter: true },
+  { id: 'cat',       name: 'Linda',     role: 'Violet Mix',    emoji: '🐱', colorMask: COLOR.VIOLET },
+  { id: 'frog',      name: 'Logan',     role: 'Emerald Mix',   emoji: '🐸', colorMask: COLOR.EMERALD },
+  { id: 'alligator', name: 'Melissa',   role: 'Amber Mix',     emoji: '🐊', colorMask: COLOR.AMBER },
+  { id: 'bunny',     name: 'Levi',      role: 'Pure White',    emoji: '🐰', colorMask: COLOR.WHITE },
+  { id: 'dragon',    name: 'Brendan',   role: 'Color Muncher', emoji: '🐲', tileType: TILE_TYPE.MUNCHER },
+  { id: 'turtle',    name: 'Kenneth',   role: 'Shy Mirror',    emoji: '🐢', tileType: TILE_TYPE.TURTLE }
 ];
 
 const TUTORIAL_STEPS = [
@@ -164,6 +164,14 @@ class PrismShiftApp {
 
   _initSanctuary() {
     const saved = this._loadJson(SANCTUARY_SAVE_KEY, {});
+    if (saved.duck) {
+      saved.corgi = saved.corgi || saved.duck;
+      delete saved.duck;
+    }
+    if (saved.bear) {
+      saved.alligator = saved.alligator || saved.bear;
+      delete saved.bear;
+    }
     for (const c of SANCTUARY_ROSTER) {
       if (!saved[c.id]) {
         saved[c.id] = { unlocked: Boolean(c.starter), pets: 0 };
@@ -812,7 +820,7 @@ class PrismShiftApp {
       for (const s of scurried) {
         this.renderer.triggerTileBounce(s.tile);
       }
-      this.showToast('Levi scurried!');
+      this.showToast('Kenneth scurried!');
     }
     this._recompute();
   }

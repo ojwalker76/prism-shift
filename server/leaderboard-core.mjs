@@ -8,7 +8,7 @@ export const PROFANITY_LIST = [
 ];
 
 export const VALID_AVATARS = new Set([
-  'axolotl', 'fox', 'duck', 'cat', 'frog', 'bear', 'bunny', 'dragon', 'turtle'
+  'axolotl', 'fox', 'corgi', 'duck', 'cat', 'frog', 'alligator', 'bear', 'bunny', 'dragon', 'turtle'
 ]);
 
 export function getUTCDateKey(ts = Date.now()) {
