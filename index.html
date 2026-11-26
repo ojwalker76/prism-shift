@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080F" />
+  <meta name="description" content="Prism Shift is a tactile optical-routing puzzle: rotate prisms, slide rails and feed glowing beams to the Prism Critters." />
+  <meta name="color-scheme" content="dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Prism Shift" />
+  <title>Prism Shift — optical routing puzzle</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient background wash -->
+  <div class="ambient" aria-hidden="true">
+    <span class="aurora aurora-cyan"></span>
+    <span class="aurora aurora-violet"></span>
+    <span class="aurora aurora-magenta"></span>
+    <span class="grain"></span>
+  </div>
+
+  <div id="appShell" class="app-shell">
+    <!-- Blitz countdown rail -->
+    <div id="blitzBarWrap" class="blitz-bar-wrap" aria-hidden="true">
+      <div id="blitzBarFill" class="blitz-bar-fill"></div>
+    </div>
+
+    <header class="top-hud">
+      <div class="hud-row">
+        <div class="hud-left">
+          <div id="hudModeLabel" class="mode-pill">Lv 1 · First Light</div>
+          <div class="ojdub-micro">by OJDub</div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btnSanctuary" class="icon-btn" title="Critter Sanctuary" aria-label="Critter Sanctuary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+          </button>
+          <button id="btnLeaderboard" class="icon-btn" title="Leaderboard" aria-label="Leaderboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          </button>
+          <button id="btnMute" class="icon-btn" title="Toggle audio" aria-label="Toggle audio" aria-pressed="false">
+            <svg id="iconSoundOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg id="iconSoundOff" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+          <button id="btnReset" class="icon-btn" title="Reset board" aria-label="Reset board">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button id="btnModes" class="icon-btn" title="Modes and levels" aria-label="Modes and levels">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="hud-status">
+        <div id="statusPill" class="status-pill">
+          <span id="statusPrimary">Moves 0 / par 2</span>
+        </div>
+        <div id="ghostRivalBar" class="ghost-rival-bar" style="display:none;"></div>
+      </div>
+    </header>
+
+    <main id="playfieldWrap" class="playfield-wrap">
+      <canvas id="gameCanvas" aria-label="Puzzle board"></canvas>
+      <p id="hintCaption" class="hint-caption">Tap to rotate · Swipe rails · Hold for X-Ray</p>
+    </main>
+
+    <footer class="bottom-dock">
+      <div id="receptorBar" class="receptor-bar"></div>
+      <div class="action-row">
+        <button id="btnUndo" class="dock-btn" disabled>Undo</button>
+        <button id="btnSecondary" class="dock-btn primary">Hint</button>
+        <button id="btnShare" class="dock-btn">Share</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SPLASH -->
+  <div id="titleOverlay" class="overlay overlay-splash open" role="dialog" aria-modal="true" aria-labelledby="splashTitle">
+    <div class="splash">
+      <div class="splash-head">
+        <div class="prism-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M6 40 L26 32" stroke="#22EEFF" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+            <path d="M38 32 L58 22" stroke="#FF4D9D" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+            <path d="M38 38 L58 48" stroke="#FFE14D" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+            <path d="M32 8 L55 52 H9 Z" stroke="url(#prismGrad)" stroke-width="3.4" stroke-linejoin="round" fill="rgba(255,255,255,0.05)"/>
+            <defs>
+              <linearGradient id="prismGrad" x1="9" y1="8" x2="55" y2="52" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFFFFF"/><stop offset=".45" stop-color="#22EEFF"/><stop offset="1" stop-color="#C07BFF"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <p class="kicker">Optical routing puzzle</p>
+        <h1 id="splashTitle" class="wordmark">Prism Shift</h1>
+        <p class="subtitle">Rotate prisms, slide rails and feed the sleepy Prism Critters their glowing Overcharge beams.</p>
+      </div>
+
+      <button class="cta" data-start-mode="campaign">
+        <span class="cta-label">Play</span>
+        <span class="cta-meta">Level <b id="splashLevel">1</b> of 36</span>
+      </button>
+
+      <p id="splashStats" class="splash-stats">
+        <span class="sp-chip"><span aria-hidden="true">★</span> <b id="spStars">0</b><span id="spStarsTotal">/108</span> stars</span>
+        <span class="sp-sep" aria-hidden="true">·</span>
+        <span class="sp-chip"><span aria-hidden="true">🐾</span> <b id="spCritters">3</b><span id="spCritterTotal">/9</span> critters</span>
+        <span class="sp-sep" aria-hidden="true">·</span>
+        <span class="sp-chip"><span aria-hidden="true">🔥</span> <b id="spStreak">0</b> day streak</span>
+      </p>
+
+      <div class="mode-grid">
+        <button class="mode-card" data-tone="cyan" data-start-mode="campaign">
+          <span class="m-title">Campaign</span>
+          <span class="m-desc">36 escalating puzzles</span>
+        </button>
+        <button class="mode-card" data-tone="magenta" data-start-mode="blitz">
+          <span class="m-title">Countdown Blitz</span>
+          <span class="m-desc">60s rush · combos · rank</span>
+        </button>
+        <button class="mode-card" data-tone="yellow" data-start-mode="daily">
+          <span class="m-title">Daily Seed</span>
+          <span class="m-desc" id="dailyTitleDesc">UTC challenge</span>
+        </button>
+        <button class="mode-card" data-tone="emerald" data-start-mode="zen">
+          <span class="m-title">Zen Endless</span>
+          <span class="m-desc">No timers · ambient drone</span>
+        </button>
+      </div>
+
+      <button id="btnInstall" class="install-chip" hidden>
+        <span aria-hidden="true">↓</span> Install as an app
+      </button>
+      <p id="installHint" class="splash-hint" hidden>On iPhone: Share → “Add to Home Screen”</p>
+
+      <p class="splash-foot">Hold the board <b>0.3s</b> for X-Ray optics</p>
+    </div>
+  </div>
+
+  <!-- MODE & LEVEL SELECT -->
+  <div id="modeDrawer" class="overlay" role="dialog" aria-modal="true" aria-labelledby="modeDrawerTitle">
+    <div class="modal-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="modeDrawerTitle">Modes &amp; levels</h2>
+        <button id="btnCloseModes" class="icon-btn" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="mode-grid mode-grid-compact">
+        <button class="mode-card" data-tone="magenta" data-start-mode="blitz">
+          <span class="m-title">Blitz</span>
+          <span class="m-desc">60s arcade speedrun</span>
+        </button>
+        <button class="mode-card" data-tone="yellow" data-start-mode="daily">
+          <span class="m-title">Daily Seed</span>
+          <span class="m-desc">1 board per day</span>
+        </button>
+        <button class="mode-card" data-tone="emerald" data-start-mode="zen">
+          <span class="m-title">Zen Endless</span>
+          <span class="m-desc">Infinite procedural flow</span>
+        </button>
+        <button class="mode-card" data-tone="cyan" data-start-mode="campaign">
+          <span class="m-title">Resume campaign</span>
+          <span class="m-desc" id="campaignProgressLabel">Level 1 / 36</span>
+        </button>
+      </div>
+
+      <div class="section-label">Campaign levels</div>
+      <div id="levelGrid" class="level-grid"></div>
+
+      <div class="section-label">Field guide</div>
+      <ul id="fieldGuide" class="field-guide" aria-label="Puzzle mechanics"></ul>
+
+      <div class="drawer-footer">
+        <span id="dailyStreakBadge">Daily streak: 0</span>
+        <span class="ojdub-badge">by OJDub</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CRITTER SANCTUARY -->
+  <div id="sanctuaryOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="sanctuaryTitle">
+    <div class="modal-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="sanctuaryTitle">Critter Sanctuary</h2>
+        <button id="btnCloseSanctuary" class="icon-btn" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="subtitle">Tap a rescued critter to pet them, or pick one as your leaderboard avatar.</p>
+      <div id="sanctuaryGrid" class="sanctuary-grid"></div>
+      <div class="drawer-footer">
+        <span id="sanctuaryStats">Rescued: 3 / 9</span>
+        <span class="ojdub-micro">by OJDub</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div id="leaderboardOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="modal-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="lbTitle">Global rankings</h2>
+        <button id="btnCloseLb" class="icon-btn" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="handle-bar">
+        <input id="handleInput" class="handle-input" maxlength="14" placeholder="Handle (3–14 chars)" aria-label="Your handle" autocomplete="nickname" spellcheck="false" />
+        <button id="btnSaveHandle" class="small-btn">Save</button>
+      </div>
+
+      <div class="tab-row" role="tablist" aria-label="Leaderboard period">
+        <button class="tab-btn active" data-lb-tab="blitz-all" role="tab" aria-selected="true">All-time</button>
+        <button class="tab-btn" data-lb-tab="blitz-week" role="tab" aria-selected="false">7 days</button>
+        <button class="tab-btn" data-lb-tab="blitz-daily" role="tab" aria-selected="false">Today</button>
+        <button class="tab-btn" data-lb-tab="daily-all" role="tab" aria-selected="false">Daily streak</button>
+      </div>
+
+      <div class="lb-status-line">
+        <span id="lbPersonalRank">Personal rank: —</span>
+        <span id="lbSyncStatus">Online</span>
+      </div>
+
+      <div id="lbList" class="lb-list"></div>
+
+      <div class="drawer-footer">
+        <button id="btnSyncOffline" class="small-btn">Sync queue</button>
+        <span class="ojdub-micro">by OJDub</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VICTORY / RUN SUMMARY -->
+  <div id="victoryModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="victoryTitle">
+    <div class="modal-card modal-card-center">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <span class="ojdub-badge">Prism Shift</span>
+      <h2 id="victoryTitle" class="victory-title">Overcharge cascade</h2>
+      <p id="victorySub" class="subtitle"></p>
+
+      <div id="victoryStars" class="stars-display" aria-hidden="true"></div>
+      <div id="victoryStats" class="stats-grid"></div>
+
+      <div class="action-row action-row-2">
+        <button id="btnVictoryShare" class="dock-btn">Share card</button>
+        <button id="btnVictoryPrimary" class="dock-btn primary">Next level</button>
+      </div>
+      <button id="btnVictoryLb" class="dock-btn dock-btn-wide" style="display:none;">View leaderboard</button>
+    </div>
+  </div>
+
+  <!-- FIRST-ENCOUNTER MECHANIC INTRO -->
+  <div id="mechanicOverlay" class="overlay overlay-mechanic" role="dialog" aria-modal="true" aria-labelledby="mechanicTitle">
+    <div class="mechanic-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div id="mechanicBadge" class="mechanic-badge tone-cyan" aria-hidden="true">◤</div>
+      <p id="mechanicKicker" class="mechanic-kicker">New mechanic</p>
+      <h2 id="mechanicTitle" class="mechanic-title">Rail Track</h2>
+      <p id="mechanicRule" class="mechanic-rule"></p>
+      <button id="btnMechanicOk" class="dock-btn primary dock-btn-wide">Got it</button>
+      <p class="mechanic-foot">Re-read any time in Modes → Field guide</p>
+    </div>
+  </div>
+
+  <!-- FIRST-RUN TUTORIAL -->
+  <div id="tutorialOverlay" class="overlay overlay-mechanic overlay-tutorial" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+    <div class="mechanic-card tutorial-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div id="tutorialDots" class="tutorial-dots" aria-hidden="true"></div>
+      <div id="tutorialBadge" class="mechanic-badge tone-cyan" aria-hidden="true">◤</div>
+      <p id="tutorialKicker" class="mechanic-kicker">How to play · 1 of 3</p>
+      <h2 id="tutorialTitle" class="mechanic-title">Tap to rotate</h2>
+      <p id="tutorialBody" class="mechanic-rule"></p>
+      <div class="action-row action-row-2 tutorial-actions">
+        <button id="btnTutorialSkip" class="dock-btn">Skip</button>
+        <button id="btnTutorialNext" class="dock-btn primary">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

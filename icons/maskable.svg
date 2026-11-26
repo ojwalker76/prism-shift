@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#151B33" />
+      <stop offset="1" stop-color="#07080F" />
+    </linearGradient>
+    <linearGradient id="prism" x1="160" y1="150" x2="352" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" />
+      <stop offset=".45" stop-color="#22EEFF" />
+      <stop offset="1" stop-color="#C07BFF" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="42%">
+      <stop offset="0" stop-color="#22EEFF" stop-opacity=".32" />
+      <stop offset="1" stop-color="#22EEFF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Full-bleed background: safe zone is the centre 80% -->
+  <rect width="512" height="512" fill="url(#bg)" />
+  <rect width="512" height="512" fill="url(#glow)" />
+
+  <g fill="none" stroke-linecap="round">
+    <path d="M118 300 L212 274" stroke="#22EEFF" stroke-width="14" opacity=".92" />
+    <path d="M300 274 L404 246" stroke="#FF4D9D" stroke-width="14" opacity=".92" />
+    <path d="M300 292 L404 326" stroke="#FFE14D" stroke-width="14" opacity=".92" />
+  </g>
+
+  <path d="M256 164 L340 324 H172 Z" fill="#0B0F20" fill-opacity=".72" stroke="url(#prism)" stroke-width="14" stroke-linejoin="round" />
+  <path d="M256 210 L296 288 H216 Z" fill="#FFFFFF" fill-opacity=".07" stroke="#FFFFFF" stroke-opacity=".26" stroke-width="4" stroke-linejoin="round" />
+</svg>

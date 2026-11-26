@@ -1,0 +1,5 @@
+server/data/scores.json
+server/data/*.tmp-*
+node_modules/
+certs/
+.shots/
