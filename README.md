@@ -57,7 +57,12 @@ own row is marked **PB** and the status line shows your best rank of the total p
 The game is a static PWA plus one small Node API, so either half can be hosted on its own. There is no
 build step and no dependencies (`package.json` only defines the start command).
 
-**Whole app on a Node host (keeps the leaderboard, recommended)**
+**Netlify (static PWA + Netlify Functions leaderboard, recommended)**
+1. Push this folder to GitHub and connect the repo to a Netlify site.
+2. `netlify.toml` publishes the static PWA and mounts `/api/leaderboard`, `/api/scores`, and `/api/handle` under `netlify/functions/` backed by `@netlify/blobs` (no extra database setup required).
+3. Local development still runs zero-dependency with `node server/server.js`.
+
+**Whole app on a Node host (alternative)**
 1. Push this folder to GitHub.
 2. Create a web service from the repo with `npm start` as the start command (Node ≥ 20).
 3. Nothing else is needed: `certs/` is gitignored, so the server boots as plain HTTP on `$PORT`, which

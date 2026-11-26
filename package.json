@@ -9,6 +9,9 @@
     "test": "node tests/verify_all.mjs",
     "cert": "node server/make-cert.mjs"
   },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  },
   "engines": {
     "node": ">=20"
   },

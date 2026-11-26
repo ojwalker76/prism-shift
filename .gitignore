@@ -1,5 +1,7 @@
-server/data/scores.json
+server/data/*.json
 server/data/*.tmp-*
 node_modules/
 certs/
 .shots/
+.netlify/
+.DS_Store
